@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ruang Pribadi Aji</title>
+  <title>Ruang Kosong — Blog Pribadi Aji</title>
   <style>
     :root {
       --bg: #0d1117;
       --card: #161b22;
+      --card-hover: #1c2128;
       --border: #30363d;
       --text: #e6edf3;
       --muted: #8b949e;
@@ -23,218 +24,337 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
-      padding: 16px;
-      line-height: 1.6;
+      padding: 18px 16px;
+      line-height: 1.65;
     }
 
-    /* Header Profil Akun */
-    .top-bar {
+    /* Baris Paling Atas: Identitas Blog + Tombol Kecil Timeline */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .blog-brand {
+      font-family: monospace;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--text);
+    }
+    .blog-brand span { color: var(--accent); }
+
+    .btn-timeline-mini {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 0.72rem;
+      font-family: monospace;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-timeline-mini.active, .btn-timeline-mini:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(88, 166, 255, 0.08);
+    }
+
+    /* Header Singkat Blog */
+    .blog-intro {
+      margin-bottom: 18px;
+    }
+    .blog-intro p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Tombol Pindah Halaman (Blog vs Diary vs Chat) */
+    .menu-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .menu-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .menu-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* KOTAK KARYA BLOG AJI (Tampilan Utama) */
+    .blog-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .post-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 18px;
     }
-    .user-info { display: flex; align-items: center; gap: 12px; }
-    .avatar {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: #21262d; border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: bold; color: var(--accent); font-family: monospace;
+    .post-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-family: monospace;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
-    .user-name { font-weight: 700; font-size: 1rem; }
-    .user-handle { font-size: 0.8rem; color: var(--muted); font-family: monospace; }
-    .bio { font-size: 0.85rem; color: var(--muted); margin-top: 10px; }
+    .post-tag {
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .post-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .post-excerpt {
+      font-size: 0.92rem;
+      color: #c9d1d9;
+      white-space: pre-line;
+    }
 
-    /* Navigasi Tab */
-    .tabs {
-      display: flex; gap: 6px; overflow-x: auto;
-      margin-bottom: 16px; padding-bottom: 4px;
+    /* Kolom Komentar Cero di dalam Kotak Blog */
+    .cero-comment {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: rgba(13, 17, 23, 0.6);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.83rem;
     }
-    .tab-btn {
-      background: var(--card); color: var(--muted);
+    .cero-name {
+      color: var(--accent);
+      font-weight: 700;
+      font-family: monospace;
+    }
+    .cero-text {
+      color: #c9d1d9;
+      margin-top: 2px;
+    }
+
+    /* TAMPILAN TERPISAH: DIARY ISI KEPALA AJI */
+    .diary-box {
+      background: var(--card);
       border: 1px solid var(--border);
-      padding: 8px 12px; border-radius: 20px;
-      font-size: 0.8rem; font-weight: 600;
-      cursor: pointer; white-space: nowrap;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
     }
-    .tab-btn.active {
-      background: var(--accent); color: #0d1117; border-color: var(--accent);
+    .diary-label {
+      font-size: 0.7rem;
+      font-family: monospace;
+      color: var(--draft);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
     }
+    .diary-text {
+      font-size: 0.9rem;
+      white-space: pre-line;
+    }
+    .deleted { text-decoration: line-through; color: var(--muted); opacity: 0.7; }
 
-    /* Pembatas Fase Cerita */
-    .fase-divider {
-      text-align: center; font-family: monospace; font-size: 0.75rem;
-      color: var(--accent); margin: 22px 0 14px;
-      letter-spacing: 1px;
-    }
-
-    /* Kartu Konten Umum */
-    .item-card {
+    /* TAMPILAN TERPISAH: FAKE CHAT */
+    .chat-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 15px;
       margin-bottom: 14px;
-      position: relative;
     }
-    .meta-row {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.72rem; font-family: monospace;
-      color: var(--muted); margin-bottom: 8px;
-    }
-    .badge {
-      padding: 2px 7px; border-radius: 4px; font-weight: bold;
-    }
-    .badge-blog { background: rgba(88,166,255,0.15); color: var(--accent); }
-    .badge-draft { background: rgba(210,153,34,0.15); color: var(--draft); }
-    .badge-chat { background: rgba(63,185,80,0.15); color: #3fb950; }
-
-    /* Gaya Blog Publik */
-    .blog-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
-    .blog-body { font-size: 0.9rem; color: #c9d1d9; }
-    .comment-box {
-      margin-top: 12px; padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 0.82rem; color: var(--muted);
-    }
-    .comment-author { color: var(--accent); font-weight: 600; }
-
-    /* Gaya Draf Isi Kepala (Tweet Private) */
-    .draft-text { font-size: 0.92rem; white-space: pre-line; }
-    .deleted-note {
-      text-decoration: line-through; color: var(--muted); opacity: 0.7;
-    }
-
-    /* Gaya Fake Chat */
-    .chat-header {
-      font-size: 0.8rem; font-weight: bold; color: var(--muted);
+    .chat-top {
+      font-size: 0.78rem;
+      font-family: monospace;
+      color: var(--muted);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px; margin-bottom: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
     }
-    .bubble-wrap { display: flex; flex-direction: column; gap: 8px; }
-    .bubble {
-      max-width: 82%; padding: 9px 13px; border-radius: 14px;
-      font-size: 0.88rem; line-height: 1.45;
+    .bubbles { display: flex; flex-direction: column; gap: 8px; }
+    .b-left {
+      background: var(--chat-other);
+      align-self: flex-start;
+      padding: 9px 13px;
+      border-radius: 14px 14px 14px 4px;
+      max-width: 82%;
+      font-size: 0.88rem;
     }
-    .bubble.other {
-      background: var(--chat-other); align-self: flex-start;
-      border-bottom-left-radius: 4px;
+    .b-right {
+      background: var(--chat-me);
+      color: #fff;
+      align-self: flex-end;
+      padding: 9px 13px;
+      border-radius: 14px 14px 4px 14px;
+      max-width: 82%;
+      font-size: 0.88rem;
     }
-    .bubble.me {
-      background: var(--chat-me); color: #fff; align-self: flex-end;
-      border-bottom-right-radius: 4px;
+    .b-time {
+      display: block;
+      font-size: 0.65rem;
+      opacity: 0.7;
+      margin-top: 3px;
+      text-align: right;
     }
-    .chat-time {
-      display: block; font-size: 0.65rem; opacity: 0.7;
-      margin-top: 4px; text-align: right;
+
+    /* Badge Urutan (Hanya muncul saat tombol Timeline diklik) */
+    .seq-tag {
+      display: none;
+      font-family: monospace;
+      font-size: 0.7rem;
+      background: #21262d;
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
     }
-    .hidden { display: none; }
+    body.timeline-active .seq-tag { display: inline-block; }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <!-- Header Profil -->
-  <div class="top-bar">
-    <div class="user-info">
-      <div class="avatar">AJ_01</div>
-      <div>
-        <div class="user-name">Aji (Arsip Lokal)</div>
-        <div class="user-handle">@ruangkosong • Ananta Dormitory</div>
-      </div>
-    </div>
-    <div class="bio">Catatan acak, draf tak terkirim, dan log pesan sebelum semuanya berantakan.</div>
+  <!-- Baris Atas: Judul Blog + Tombol Kecil Timeline -->
+  <div class="top-nav">
+    <div class="blog-brand">@ruang<span>kosong</span></div>
+    <button class="btn-timeline-mini" id="btnTimeline" onclick="bukaTimeline(this)">🕒 Timeline</button>
   </div>
 
-  <!-- Tombol Filter Tab -->
-  <div class="tabs">
-    <button class="tab-btn active" onclick="filterKonten('semua', this)">🕒 Urutan Cerita</button>
-    <button class="tab-btn" onclick="filterKonten('blog', this)">📝 Blog Publik</button>
-    <button class="tab-btn" onclick="filterKonten('draft', this)">🔒 Isi Kepala (Draf)</button>
-    <button class="tab-btn" onclick="filterKonten('chat', this)">💬 Chat</button>
+  <!-- Intro Singkat -->
+  <div class="blog-intro">
+    <p>Arsip tulisan, esai pendek, dan catatan pinggir milik Aji. Tidak semua hal perlu diucapkan dengan suara keras.</p>
   </div>
 
-  <!-- GARIS WAKTU KONTEN (Urutan dari atas ke bawah otomatis jadi Timeline) -->
-  <div id="timeline-feed">
+  <!-- Tombol Navigasi Terpisah -->
+  <div class="menu-bar">
+    <button class="menu-btn active" id="btnBlog" onclick="gantiHalaman('blog', this)">📝 Karya Blog</button>
+    <button class="menu-btn" id="btnDiary" onclick="gantiHalaman('diary', this)">🔒 Diary Aji</button>
+    <button class="menu-btn" id="btnChat" onclick="gantiHalaman('chat', this)">💬 Pesan</button>
+  </div>
 
-    <div class="fase-divider">— FASE 01: BULAN KE-8 DI ASRAMA ANANTA —</div>
+  <!-- KONTEN UTAMA (Urutan dari atas ke bawah adalah urutan Timeline) -->
+  <div id="wadah-konten">
 
-    <!-- #01: DRAF ISI KEPALA -->
-    <div class="item-card" data-kategori="draft">
-      <div class="meta-row">
-        <span><span class="badge badge-draft">DRAF PRIVATE</span> • #01</span>
-        <span>01:14 WIB</span>
-      </div>
-      <div class="draft-text">Jam 11 malam lampu asrama mati. Semua anak di lorong ini langsung tidur kayak tombolnya dimatiin barengan.
+    <!-- ITEM #01 (DIARY - Tersembunyi saat buka pertama kali, muncul di tab Diary & Timeline) -->
+    <div class="kartu jenis-diary hidden" data-jenis="diary">
+      <div class="diary-box">
+        <div class="diary-label">
+          <span><span class="seq-tag">#01</span>[DRAF PRIVATE — TIDAK DIPUBLIKASIKAN]</span>
+          <span>01:14 WIB</span>
+        </div>
+        <div class="diary-text">Jam 11 malam lampu asrama mati. Semua anak di lorong ini langsung tidur kayak tombolnya dimatiin barengan.
 
 Cuma kepalaku yang masih berisik. Dan suara sirene dari arah hutan itu lagi.</div>
-    </div>
-
-    <!-- #02: BLOG PUBLIK + KOMENTAR CERO -->
-    <div class="item-card" data-kategori="blog">
-      <div class="meta-row">
-        <span><span class="badge badge-blog">BLOG PUBLIK</span> • #02</span>
-        <span>19:40 WIB • 2 pembaca</span>
-      </div>
-      <div class="blog-title">Tentang Ruangan yang Terlalu Tenang</div>
-      <div class="blog-body">Kadang tempat yang paling rapi justru menyimpan hal yang paling berantakan. Orang-orang di sini tersenyum dengan jadwal yang sama setiap hari, seolah-olah lupa caranya marah.</div>
-      <div class="comment-box">
-        <span class="comment-author">@Cero:</span> Tulisanmu selalu tajam, Ji. Aku lagi butuh orang yang peka kayak gini buat proyek risetku. Boleh kenalan lebih jauh?
       </div>
     </div>
 
-    <!-- #03: FAKE CHAT -->
-    <div class="item-card" data-kategori="chat">
-      <div class="meta-row">
-        <span><span class="badge badge-chat">PESAN LANGSUNG</span> • #03</span>
-        <span>21:05 WIB</span>
-      </div>
-      <div class="chat-header">Cero (Candra) • Online</div>
-      <div class="bubble-wrap">
-        <div class="bubble other">Woi, jadi ketemu di kantin timur besok? Aku Cero yang komen di blogmu.<span class="chat-time">21:03</span></div>
-        <div class="bubble me">Kamu anak kelas sebelah yang berisik itu?<span class="chat-time">21:04</span></div>
-        <div class="bubble other">Parah banget deskripsinya 😂 Iya, aku Candra. Datang aja dulu, Leo sama Rama juga pengin lihat catatanmu.<span class="chat-time">21:05</span></div>
+    <!-- ITEM #02 (BLOG + KOMEN CERO - Langsung tampil saat web dibuka) -->
+    <div class="kartu jenis-blog" data-jenis="blog">
+      <div class="post-box">
+        <div class="post-meta">
+          <span><span class="seq-tag">#02</span><span class="post-tag">Esai</span> • 19:40 WIB</span>
+          <span>2 pembaca</span>
+        </div>
+        <div class="post-title">Tentang Ruangan yang Terlalu Tenang</div>
+        <div class="post-excerpt">Kadang tempat yang paling rapi justru menyimpan hal yang paling berantakan. Orang-orang di sini tersenyum dengan jadwal yang sama setiap hari, seolah-olah lupa caranya marah.</div>
+        
+        <!-- Komentar Cero -->
+        <div class="cero-comment">
+          <div class="cero-name">@Cero <span style="font-weight:normal; color:var(--muted); font-size:0.72rem;">• 20:12 WIB</span></div>
+          <div class="cero-text">Tulisanmu selalu tajam, Ji. Aku lagi butuh orang yang peka kayak gini buat proyek risetku. Boleh kenalan lebih jauh?</div>
+        </div>
       </div>
     </div>
 
-    <!-- #04: DRAF DIHAPUS -->
-    <div class="item-card" data-kategori="draft">
-      <div class="meta-row">
-        <span><span class="badge badge-draft">DRAF DIHAPUS</span> • #04</span>
-        <span>23:52 WIB</span>
+    <!-- ITEM #03 (BLOG + KOMEN CERO - Langsung tampil saat web dibuka) -->
+    <div class="kartu jenis-blog" data-jenis="blog">
+      <div class="post-box">
+        <div class="post-meta">
+          <span><span class="seq-tag">#03</span><span class="post-tag">Cerpen</span> • 22:15 WIB</span>
+          <span>4 pembaca</span>
+        </div>
+        <div class="post-title">Ingatan yang Dipinjam</div>
+        <div class="post-excerpt">Jika seluruh masa kecilmu dihapus agar kamu bisa tersenyum di rumah yang baru, apakah orang yang tersenyum itu masih dirimu sendiri?</div>
+
+        <!-- Komentar Cero -->
+        <div class="cero-comment">
+          <div class="cero-name">@Cero <span style="font-weight:normal; color:var(--muted); font-size:0.72rem;">• 22:30 WIB</span></div>
+          <div class="cero-text">Ini fiksi atau kamu lagi nyindir sesuatu? Ketemu di kantin timur besok ya, ada yang mau kutunjukin.</div>
+        </div>
       </div>
-      <div class="draft-text deleted-note">Kenapa aku nggak bisa ingat apa pun sebelum umur sepuluh tahun? Dan kenapa tatapan Ibu tiap aku pulang selalu kayak orang ngelihat pengganti?</div>
+    </div>
+
+    <!-- ITEM #04 (CHAT - Tersembunyi saat buka pertama kali, muncul di tab Pesan & Timeline) -->
+    <div class="kartu jenis-chat hidden" data-jenis="chat">
+      <div class="chat-box">
+        <div class="chat-top"><span class="seq-tag">#04</span>Chat dengan Cero (Candra) • 21:05 WIB</div>
+        <div class="bubbles">
+          <div class="b-left">Woi, jadi ketemu di kantin timur besok? Aku Cero yang komen di blogmu.<span class="b-time">21:03</span></div>
+          <div class="b-right">Kamu anak kelas sebelah yang berisik itu?<span class="b-time">21:04</span></div>
+          <div class="b-left">Parah banget deskripsinya 😂 Iya, aku Candra. Datang aja dulu, Leo sama Rama juga pengin lihat catatanmu.<span class="b-time">21:05</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ITEM #05 (DIARY DIHAPUS - Muncul di tab Diary & Timeline) -->
+    <div class="kartu jenis-diary hidden" data-jenis="diary">
+      <div class="diary-box">
+        <div class="diary-label">
+          <span><span class="seq-tag">#05</span>[DRAF DIHAPUS]</span>
+          <span>23:52 WIB</span>
+        </div>
+        <div class="diary-text deleted">Kenapa aku nggak bisa ingat apa pun sebelum umur sepuluh tahun? Dan kenapa tatapan Ibu tiap aku pulang selalu kayak orang ngelihat pengganti?</div>
+      </div>
     </div>
 
   </div>
 
   <script>
-    function filterKonten(kategori, tombol) {
-      // Ubah warna tombol aktif
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    function resetTombol() {
+      document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('btnTimeline').classList.remove('active');
+      document.body.classList.remove('timeline-active');
+    }
+
+    function gantiHalaman(jenis, tombol) {
+      resetTombol();
       tombol.classList.add('active');
 
-      // Tampilkan atau sembunyikan kartu sesuai kategori
-      const semuaKartu = document.querySelectorAll('.item-card');
-      const pembatasFase = document.querySelectorAll('.fase-divider');
-
-      semuaKartu.forEach(kartu => {
-        if (kategori === 'semua' || kartu.getAttribute('data-kategori') === kategori) {
-          kartu.classList.remove('hidden');
+      document.querySelectorAll('.kartu').forEach(k => {
+        if (k.getAttribute('data-jenis') === jenis) {
+          k.classList.remove('hidden');
         } else {
-          kartu.classList.add('hidden');
+          k.classList.add('hidden');
         }
       });
+    }
 
-      // Pembatas fase hanya muncul di mode "Urutan Cerita"
-      pembatasFase.forEach(fase => {
-        if (kategori === 'semua') {
-          fase.classList.remove('hidden');
-        } else {
-          fase.classList.add('hidden');
-        }
+    function bukaTimeline(tombol) {
+      resetTombol();
+      tombol.classList.add('active');
+      document.body.classList.add('timeline-active');
+
+      // Tampilkan semua kartu berurutan dari atas ke bawah
+      document.querySelectorAll('.kartu').forEach(k => {
+        k.classList.remove('hidden');
       });
     }
   </script>
